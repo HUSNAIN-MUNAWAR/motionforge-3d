@@ -4,7 +4,7 @@ from pathlib import Path
 from typing import Any, cast
 import cv2
 import numpy as np
-from .base import PoseEstimator
+from .base import PoseEstimator, usable_landmarks
 from .types import PoseFrameResult, PoseLandmark, PoseModelMetadata
 
 NAMES = [
@@ -103,7 +103,7 @@ class MoveNetONNXPoseEstimator(PoseEstimator):
                 landmarks[name] = PoseLandmark(
                     name=name, x=float(x), y=float(y), confidence=score, visibility=score
                 )
-        if len(landmarks) < 6:
+        if not usable_landmarks(landmarks):
             return []
         xs = [p.x for p in landmarks.values()]
         ys = [p.y for p in landmarks.values()]

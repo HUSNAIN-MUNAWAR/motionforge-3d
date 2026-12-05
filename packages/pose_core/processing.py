@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 import cv2
 import numpy as np
-from .base import PoseEstimator
+from .base import PoseEstimator, usable_landmarks
 from .filters import OneEuroFilter
 from .tracking import CentroidTracker
 from .types import PoseFrameResult, PoseLandmark, PoseSequence
@@ -154,7 +154,12 @@ def process_video(
                 writer.write(frame)
             continue
         ts = idx / source_fps
-        detections = tracker.assign(estimator.estimate(frame, idx, ts), idx)
+        detections = [
+            detection
+            for detection in estimator.estimate(frame, idx, ts)
+            if usable_landmarks(detection.landmarks)
+        ]
+        detections = tracker.assign(detections, idx)
         if detections:
             primary = max(detections, key=lambda d: d.score)
             raw.append(primary)

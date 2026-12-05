@@ -1,7 +1,7 @@
 from __future__ import annotations
 import cv2
 import numpy as np
-from .base import PoseEstimator
+from .base import PoseEstimator, usable_landmarks
 from .types import PoseFrameResult, PoseLandmark, PoseModelMetadata
 
 # Verification/calibration adapter: actual image segmentation over color-coded fiducials.
@@ -59,7 +59,7 @@ class ColorMarkerPoseEstimator(PoseEstimator):
             landmarks[name] = PoseLandmark(
                 name=name, x=float(x / w), y=float(y / h), confidence=conf, visibility=conf
             )
-        if len(landmarks) < 6:
+        if not usable_landmarks(landmarks):
             return []
         xs = [p.x for p in landmarks.values()]
         ys = [p.y for p in landmarks.values()]
