@@ -9,9 +9,7 @@ REQUIRED_ANATOMICAL_LANDMARKS = frozenset(
 )
 
 
-def usable_landmarks(
-    landmarks: dict[str, PoseLandmark], minimum_count: int = 8
-) -> bool:
+def usable_landmarks(landmarks: dict[str, PoseLandmark], minimum_count: int = 8) -> bool:
     """Accept only finite, normalized poses with a bilateral torso anchor."""
     if len(landmarks) < minimum_count or not REQUIRED_ANATOMICAL_LANDMARKS.issubset(landmarks):
         return False

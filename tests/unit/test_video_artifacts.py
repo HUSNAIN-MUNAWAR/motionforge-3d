@@ -16,7 +16,14 @@ class IncompletePoseEstimator(PoseEstimator):
         landmarks = {
             name: PoseLandmark(name, 0.2 + index * 0.05, 0.2, confidence=0.9, visibility=0.9)
             for index, name in enumerate(
-                ("left_shoulder", "right_shoulder", "left_elbow", "right_elbow", "left_wrist", "right_wrist")
+                (
+                    "left_shoulder",
+                    "right_shoulder",
+                    "left_elbow",
+                    "right_elbow",
+                    "left_wrist",
+                    "right_wrist",
+                )
             )
         }
         return [PoseFrameResult(frame_index, timestamp_s, 1, landmarks, (0.1, 0.1, 0.6, 0.5), 0.9)]
